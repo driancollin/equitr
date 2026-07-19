@@ -1,0 +1,17 @@
+﻿# Docs-only public repo — never add app source
+node_modules/
+dist/
+.env
+.env.*
+.vercel/
+.cursor/
+src/
+api/
+server/
+package.json
+package-lock.json
+vite.config.ts
+tsconfig.json
+vercel.json
+index.html
+*.local
