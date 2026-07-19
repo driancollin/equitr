@@ -6,11 +6,11 @@
 
 **Live market discovery and asset intelligence for [Robinhood Chain](https://docs.robinhood.com/chain/) — headlines and tickers mapped to Stock Tokens, DEX venues, yields, and trust scores.**
 
-[![Website](https://img.shields.io/badge/live-www.equitr.xyz-C1F806)](https://www.equitr.xyz)
-[![Chain](https://img.shields.io/badge/Chain%20ID-4663-C1F806)](https://docs.robinhood.com/chain/)
+[![Website](https://img.shields.io/static/v1?label=live&message=equitr.xyz&color=C1F806)](https://www.equitr.xyz)
+[![Chain](https://img.shields.io/static/v1?label=Chain%20ID&message=4663&color=C1F806)](https://docs.robinhood.com/chain/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Spec](https://img.shields.io/badge/spec-V1.2-111111)](docs/SPEC.md)
+[![Spec](https://img.shields.io/static/v1?label=spec&message=V1.2&color=111111)](docs/SPEC.md)
 [![License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
 
 </div>
