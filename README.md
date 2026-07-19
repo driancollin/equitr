@@ -4,13 +4,24 @@
 
 # EQUITR — Signal to Stock Token
 
-**Live market discovery and asset intelligence for [Robinhood Chain](https://docs.robinhood.com/chain/) — headlines and tickers mapped to Stock Tokens, DEX venues, yields, and trust scores.**
+**Live market discovery and asset intelligence for [Robinhood Chain](https://docs.robinhood.com/chain/)**
 
-[![Website](https://img.shields.io/badge/Website-live-C1F806)](https://www.equitr.xyz)
-[![Chain](https://img.shields.io/badge/ChainID-4663-C1F806)](https://docs.robinhood.com/chain/)
+Headlines and tickers mapped to Stock Tokens, DEX venues, yields, and trust scores.
+
+<br />
+
+[Website](https://www.equitr.xyz)
+&nbsp;·&nbsp;
+[Spec](docs/SPEC.md)
+&nbsp;·&nbsp;
+[X](https://x.com/driancollin)
+&nbsp;·&nbsp;
+[GitHub](https://github.com/driancollin/equitr)
+
+<br />
+
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Spec](https://img.shields.io/badge/Spec-v1.2-lightgrey)](docs/SPEC.md)
 [![License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
 
 </div>
@@ -39,16 +50,16 @@ Live public adapters only — Blockscout, DefiLlama, DexScreener, CoinGecko, GoP
 flowchart LR
     S[Signal] --> A[Absorb]
     A --> R[Read adapters]
-    R --> M[Match & score]
+    R --> M[Match and score]
     M --> D[Discovery]
     M --> I[Intelligence]
     D --> V[Verify links]
     I --> V
 ```
 
-1. **Absorb** — headline, ticker, or thesis  
-2. **Read** — JSON-RPC, Blockscout, DefiLlama, Yahoo HOOD at request time  
-3. **Score** — ranked Stock Tokens, DEX venues, perps, and yield pools  
+1. **Absorb** — headline, ticker, or thesis
+2. **Read** — JSON-RPC, Blockscout, DefiLlama, Yahoo HOOD at request time
+3. **Score** — ranked Stock Tokens, DEX venues, perps, and yield pools
 
 ## Product surfaces
 
@@ -63,16 +74,16 @@ flowchart LR
 
 Drop a signal (`NVDA`, Morpho yield, Arcus perps, `HOOD`…). Matching:
 
-1. Score against canonical symbol/name lists  
-2. Boost category keywords (lend, perp, dex, predict, bridge)  
-3. Attach live price / TVL / APY from the network bundle  
-4. Return verify URLs (Blockscout, DefiLlama, Yahoo)  
+1. Score against canonical symbol/name lists
+2. Boost category keywords (lend, perp, dex, predict, bridge)
+3. Attach live price / TVL / APY from the network bundle
+4. Return verify URLs (Blockscout, DefiLlama, Yahoo)
 
-→ [docs/DISCOVERY.md](docs/DISCOVERY.md)
+Details: [docs/DISCOVERY.md](docs/DISCOVERY.md)
 
 ### Intelligence
 
-Trust & analytics for tokenized stocks / RWAs — not a marketplace, not execution. Find a ticker → open a dossier:
+Trust and analytics for tokenized stocks / RWAs — not a marketplace, not execution. Find a ticker → open a dossier:
 
 | Layer | Contents |
 |-------|----------|
@@ -80,9 +91,9 @@ Trust & analytics for tokenized stocks / RWAs — not a marketplace, not executi
 | Market tape | Price, volume, mcap, liquidity, APY, TVL |
 | Context | Issuer / custodians, holders, GoPlus flags, monitoring |
 
-Providers: Blockscout · CoinGecko · DefiLlama · DexScreener · GoPlus  
+Providers: Blockscout · CoinGecko · DefiLlama · DexScreener · GoPlus
 
-→ [docs/INTELLIGENCE.md](docs/INTELLIGENCE.md)
+Details: [docs/INTELLIGENCE.md](docs/INTELLIGENCE.md)
 
 ## Architecture
 
@@ -92,7 +103,7 @@ flowchart TB
       H[Home]
       D[Discovery]
       I[Intelligence]
-      S[Spec]
+      Sp[Spec]
     end
     subgraph Adapters
       BS[Blockscout / RPC]
@@ -102,15 +113,23 @@ flowchart TB
       GP[GoPlus]
       YH[Yahoo]
     end
-    H --> BS & DL
-    D --> BS & DL & YH
-    I --> BS & DX & CG & GP & DL
-    S --> BS & DL
+    H --> BS
+    H --> DL
+    D --> BS
+    D --> DL
+    D --> YH
+    I --> BS
+    I --> DX
+    I --> CG
+    I --> GP
+    I --> DL
+    Sp --> BS
+    Sp --> DL
 ```
 
-This repo = public brief (`README` · `docs` · logo). The live app source is proprietary — see [NOTICE](NOTICE).
+This repo is the public brief (`README`, `docs`, logo). The live app source is proprietary — see [NOTICE](NOTICE).
 
-→ [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/SPEC.md](docs/SPEC.md) · [docs/API.md](docs/API.md)
+More: [ARCHITECTURE](docs/ARCHITECTURE.md) · [SPEC](docs/SPEC.md) · [API](docs/API.md)
 
 ## Robinhood Chain
 
@@ -127,14 +146,14 @@ This repo = public brief (`README` · `docs` · logo). The live app source is pr
 | Data | Source |
 |------|--------|
 | Block / gas / chainId | JSON-RPC |
-| Stock Token quotes & holders | Blockscout |
+| Stock Token quotes and holders | Blockscout |
 | TVL · DEX · yields · stables | DefiLlama |
 | HOOD equity | Yahoo Finance |
 | Morpho vaults | Morpho GraphQL (4663) |
 | Search | DexScreener · CoinGecko · Yahoo |
 | Risk flags | GoPlus |
 
-→ [docs/SOURCES.md](docs/SOURCES.md)
+Details: [docs/SOURCES.md](docs/SOURCES.md)
 
 ## Status
 
@@ -144,12 +163,12 @@ This repo = public brief (`README` · `docs` · logo). The live app source is pr
 
 ## Docs
 
-| | |
-|--|--|
+| Doc | Contents |
+|-----|----------|
 | [SPEC](docs/SPEC.md) | Thesis → compliance (V1.2) |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | Product overview |
 | [DISCOVERY](docs/DISCOVERY.md) | Matching model |
-| [INTELLIGENCE](docs/INTELLIGENCE.md) | Dossier & scores |
+| [INTELLIGENCE](docs/INTELLIGENCE.md) | Dossier and scores |
 | [SOURCES](docs/SOURCES.md) | Providers |
 | [API](docs/API.md) | Endpoint reference |
 | [COMPLIANCE](docs/COMPLIANCE.md) | Honesty notes |
@@ -158,7 +177,7 @@ This repo = public brief (`README` · `docs` · logo). The live app source is pr
 
 [Proprietary](LICENSE) © Equitr — docs and brand assets only. Application source is not published and may not be cloned.
 
-See also [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+[CONTRIBUTING](CONTRIBUTING.md) · [SECURITY](SECURITY.md) · [CODE OF CONDUCT](CODE_OF_CONDUCT.md)
 
 ---
 
