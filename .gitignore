@@ -1,4 +1,6 @@
-﻿# Docs-only public repo — never add app source
+﻿# Keep this repo documentation + brand assets only
+# Never commit the Equitr web application source
+
 node_modules/
 dist/
 .env
@@ -15,3 +17,5 @@ tsconfig.json
 vercel.json
 index.html
 *.local
+Thumbs.db
+.DS_Store
